@@ -1,0 +1,84 @@
+baseURL = 'https://bytesbyadewumi.tech/'
+languageCode = 'en-us'
+title = 'Ahmad Adewumi'
+theme = 'papermod'
+
+[params]
+env = 'production'
+showPostNavLinks = true
+showCodeCopyButtons = true
+showReadingTime = true
+showWordCount = true
+showBreadCrumbs = true
+defaultTheme = 'dark'
+disableThemeToggle = false
+ShowFullTextinRSS = true
+ShowRssButtonInSectionTermList = true
+ShowSearch = true
+hideFooter = false
+
+[params.homeInfoParams]
+title = "Hi, I'm Ahmad 👋"
+content = "I believe you don't truly understand something until you can explain it clearly. This is where I do that - data structures, algorithms, a little bit of systems internals, random thoughts, etcetera."
+
+[params.profileMode]
+enabled = true
+title = "Ahmad Adewumi"
+subtitle = "Building systems · Writing to understand"
+imageUrl = ""
+imageTitle = ""
+
+[[params.socialIcons]]
+name = "GitHub"
+url = "https://github.com/AhmadAdewumi"
+
+[[params.socialIcons]]
+name = "LinkedIn"
+url = "https://www.linkedin.com/in/ahmad-adewumi"
+
+[[params.socialIcons]]
+name = "RSS"
+url = "/index.xml"
+
+[markup]
+[markup.highlight]
+style = 'tokyonight-dark'
+codeFences = true
+guessSyntax = false
+lineNos = true
+lineNumbersInTable = false
+noClasses = true
+
+[markup.goldmark]
+[markup.goldmark.renderer]
+unsafe = true
+
+[[menu.main]]
+name = 'Posts'
+url = '/posts/'
+weight = 10
+
+[[menu.main]]
+name = 'Tags'
+url = '/tags/'
+weight = 20
+
+[[menu.main]]
+name = 'About'
+url = '/about/'
+weight = 30
+
+[[menu.main]]
+name = 'Search'
+url = '/search/'
+weight = 40
+
+[taxonomies]
+tag = 'tags'
+category = 'categories'
+
+[permalinks]
+posts = '/:year/:month/:slug/'
+
+[outputs]
+home = ["HTML", "RSS", "JSON"]

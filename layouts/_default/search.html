@@ -1,0 +1,78 @@
+{{ define "main" }}
+<article class="post-single">
+    <header class="post-header">
+        <h1 class="post-title">{{ .Title }}</h1>
+    </header>
+    <div class="post-content">
+        <div id="searchbox">
+            <input id="searchInput" autofocus placeholder="Type to search..." 
+                   style="width:100%; padding:12px; background:#0d1117; color:#e6edf3; 
+                          border:1px solid #30363d; border-radius:6px; font-size:16px;
+                          font-family:inherit; margin-bottom:20px;">
+        </div>
+        <div id="searchResults"></div>
+    </div>
+</article>
+
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0"></script>
+<script>
+(function() {
+    var input = document.getElementById('searchInput');
+    var results = document.getElementById('searchResults');
+
+    if (!input || !results) return;
+
+    var fuse = null;
+
+    // Fetch the JSON index
+    fetch('/index.json')
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+            var options = {
+                keys: ['title', 'content', 'summary', 'tags'],
+                threshold: 0.3,
+                ignoreLocation: true
+            };
+            fuse = new Fuse(data, options);
+        })
+        .catch(function(err) {
+            results.innerHTML = '<p style="color:#8b949e;">Search index could not be loaded.</p>';
+            console.error('Search index error:', err);
+        });
+
+    input.addEventListener('input', function() {
+        var query = this.value.trim();
+        
+        if (!fuse) {
+            results.innerHTML = '<p style="color:#8b949e;">Loading search index...</p>';
+            return;
+        }
+
+        if (query.length === 0) {
+            results.innerHTML = '';
+            return;
+        }
+
+        var searchResults = fuse.search(query, { limit: 10 });
+
+        if (searchResults.length === 0) {
+            results.innerHTML = '<p style="color:#8b949e;">No results found for "' + query + '".</p>';
+            return;
+        }
+
+        var html = '<ul style="list-style:none; padding:0;">';
+        for (var i = 0; i < searchResults.length; i++) {
+            var item = searchResults[i].item;
+            html += '<li style="margin-bottom:16px; padding:12px; background:#161b22; border:1px solid #30363d; border-radius:6px;">';
+            html += '<a href="' + item.permalink + '" style="color:#58a6ff; font-size:16px; font-weight:600; text-decoration:none;">' + item.title + '</a>';
+            if (item.summary) {
+                html += '<p style="color:#8b949e; margin:4px 0 0 0; font-size:13px;">' + item.summary.substring(0, 150) + '...</p>';
+            }
+            html += '</li>';
+        }
+        html += '</ul>';
+        results.innerHTML = html;
+    });
+})();
+</script>
+{{ end }}

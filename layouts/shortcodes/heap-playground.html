@@ -1,0 +1,42 @@
+<div id="heap-controls" style="margin: 20px 0; font-family: 'JetBrains Mono', monospace; font-size: 13px;">
+  
+  <!-- Row 1: Input + action buttons -->
+  <div style="margin-bottom: 10px;">
+    <input id="heap-value" type="number" placeholder="Enter a number" style="background:#0d1117; color:#e6edf3; border:1px solid #30363d; padding:6px 12px; border-radius:4px; width:130px; font-size:13px; font-family:inherit;">
+    <button id="btn-insert" style="background:#21262d; color:#c9d1d9; border:1px solid #30363d; padding:6px 14px; border-radius:4px; cursor:pointer; margin-left:6px; font-size:13px; font-family:inherit;">Insert</button>
+    <button id="btn-extract" style="background:#21262d; color:#c9d1d9; border:1px solid #30363d; padding:6px 14px; border-radius:4px; cursor:pointer; margin-left:4px; font-size:13px; font-family:inherit;">Extract Min</button>
+    <button id="btn-reset" style="background:#21262d; color:#c9d1d9; border:1px solid #30363d; padding:6px 14px; border-radius:4px; cursor:pointer; margin-left:4px; font-size:13px; font-family:inherit;">Reset</button>
+  </div>
+
+  <!-- Row 2: Mode, Speed, Next Step -->
+  <div style="margin-bottom: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+    <span style="color:#8b949e; font-size:12px;">Mode:</span>
+    <button id="btn-mode-auto" style="background:#1f6feb; color:#fff; border:1px solid #1f6feb; padding:4px 12px; border-radius:4px; cursor:pointer; font-size:12px; font-family:inherit;">Auto</button>
+    <button id="btn-mode-manual" style="background:#21262d; color:#c9d1d9; border:1px solid #30363d; padding:4px 12px; border-radius:4px; cursor:pointer; font-size:12px; font-family:inherit;">Step by Step</button>
+    
+    <span style="color:#8b949e; font-size:12px; margin-left:4px;">Speed:</span>
+    <button id="btn-speed-05" style="background:#21262d; color:#c9d1d9; border:1px solid #30363d; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:12px; font-family:inherit;">0.5x</button>
+    <button id="btn-speed-1" style="background:#1f6feb; color:#fff; border:1px solid #1f6feb; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:12px; font-family:inherit;">1x</button>
+    <button id="btn-speed-2" style="background:#21262d; color:#c9d1d9; border:1px solid #30363d; padding:4px 10px; border-radius:4px; cursor:pointer; font-size:12px; font-family:inherit;">2x</button>
+
+    <button id="btn-step" style="background:#238636; color:#fff; border:1px solid #238636; padding:4px 14px; border-radius:4px; cursor:pointer; font-size:12px; font-family:inherit; opacity:0.5; margin-left:4px;">Next Step ▶</button>
+  </div>
+
+  <!-- Row 3: Status + step counter -->
+  <div style="margin-bottom: 6px;">
+    <span id="heap-status" style="color:#8b949e; font-size:13px;">Insert values to get started</span>
+    <span id="heap-step-counter" style="color:#d2991d; font-size:12px; margin-left:12px;"></span>
+  </div>
+</div>
+
+<canvas id="heap-canvas" width="800" height="420" style="background:#0d1117; border:1px solid #30363d; border-radius:6px; display:block; margin:10px 0; width:100%; max-width:800px; height:auto; aspect-ratio:800/420;"></canvas>
+
+<script src="/js/heap-visualizer.js"></script>
+<script>
+  (function() {
+    if (document.getElementById('heap-canvas') && !document.getElementById('heap-canvas').__heapInitialized) {
+      document.getElementById('heap-canvas').__heapInitialized = true;
+      new HeapVisualizer('heap-canvas', { controlsSelector: '#heap-controls' });
+    }
+  })();
+</script>

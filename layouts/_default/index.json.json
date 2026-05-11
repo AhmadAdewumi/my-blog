@@ -1,0 +1,13 @@
+{{- $pages := where .Site.RegularPages "Type" "in" (slice "posts") -}}
+{{- $json := slice -}}
+{{- range $pages -}}
+    {{- $entry := dict 
+        "title" .Title
+        "permalink" .Permalink
+        "summary" .Summary
+        "content" .Plain
+        "tags" .Params.tags
+    -}}
+    {{- $json = $json | append $entry -}}
+{{- end -}}
+{{- $json | jsonify -}}
