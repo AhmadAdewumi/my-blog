@@ -1,5 +1,5 @@
 baseURL = 'https://bytesbyadewumi.tech/'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Ahmad Adewumi'
 theme = 'papermod'
 

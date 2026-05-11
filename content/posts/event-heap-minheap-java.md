@@ -2,7 +2,6 @@
 title = 'Ordering Events by Time: Building a Min-Heap in Java'
 date = 2026-05-11
 draft = false
-mermaid = true
 tags = ['data-structures', 'heap', 'java', 'rtlis']
 categories = ['data-structures']
 slug = 'event-heap-minheap-java'
